@@ -1,0 +1,29 @@
+
+name: Quantum Sniper Bot V15 (1-Min Precision)
+
+on:
+  schedule:
+    - cron: '*/10 * * * *' # Lancé toutes les 10 minutes
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Market Scanner Loop
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_KEY }}
+          API_KEY: ${{ secrets.API_KEY }}
+        run: npm run bot
